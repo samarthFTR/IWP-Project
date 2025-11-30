@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Offline Resume Builder - Fixed & Working</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {font-family:Arial,sans-serif;background:#f4f6f9;margin:0;padding:20px;}
+  .container {max-width:1000px;margin:0 auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.1);}
+  h1 {text-align:center;color:#1a73e8;}
+  h2 {color:#1a73e8;border-bottom:2px solid #1a73e8;padding-bottom:6px;}
+  input,textarea,button {width:100%;padding:10px;margin:8px 0;border-radius:6px;box-sizing:border-box;}
+  input,textarea {border:1px solid #ccc;}
+  button {background:#1a73e8;color:#fff;border:none;cursor:pointer;font-size:16px;}
+  button:hover {background:#1557b0;}
+  .btn2 {background:#5f6368;}
+  .btn2:hover {background:#3c4043;}
+  .section {background:#f8f9fa;padding:20px;margin:20px 0;border-radius:8px;}
+  .item {position:relative;background:#fff;padding:20px;margin:10px 0;border:1px solid #ddd;border-radius:8px;}
+  .remove {position:absolute;top:10px;right:10px;background:#d93025;color:#fff;width:32px;height:32px;border:none;border-radius:50%;font-size:20px;cursor:pointer;}
+  .two {display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  @media (max-width:700px){.two{grid-template-columns:1fr;}}
+  #preview {margin-top:40px;padding:40px;background:#fff;border:1px solid #ddd;display:none;}
+  @media print {.form,#buttons{display:none;} #preview{display:block !important;}}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Offline Resume Builder</h1>
+  <p style="text-align:center;">Everything works offline • Fill → Generate → Print/Save as PDF</p>
+
+  <div class="form">
+    <!-- Personal -->
+    <div class="section">
+      <h2>Personal Info</h2>
+      <div class="two">
+        <div><label>Name</label><input id="name" placeholder="Sarah Chen"></div>
+        <div><label>Title</label><input id="title" placeholder="Frontend Developer"></div>
+      </div>
+      <div class="two">
+        <div><label>Email</label><input id="email"></div>
+        <div><label>Phone</label><input id="phone"></div>
+      </div>
+      <div class="two">
+        <div><label>Website/LinkedIn</label><input id="website"></div>
+        <div><label>Location</label><input id="location"></div>
+      </div>
+      <label>Summary</label>
+      <textarea id="summary" rows="3"></textarea>
+    </div>
+
+    <!-- Experience -->
+    <div class="section">
+      <h2>Experience <button type="button" onclick="addExp()">+ Add Job</button></h2>
+      <div id="expList"></div>
+    </div>
+
+    <!-- Education -->
+    <div class="section">
+      <h2>Education <button type="button" onclick="addEdu()">+ Add</button></h2>
+      <div id="eduList"></div>
+    </div>
+
+    <!-- Skills -->
+    <div class="section">
+      <h2>Skills (one per line)</h2>
+      <textarea id="skills" rows="6" placeholder="JavaScript React HTML & CSS Node.js"></textarea>
+    </div>
+
+    <div id="buttons" style="text-align:center;margin:30px 0;">
+      <button onclick="generate()">Generate Preview</button>
+      <button class="btn2" onclick="saveHTML()">Save as HTML</button>
+      <button class="btn2" onclick="window.print()">Print / PDF</button>
+      <button class="btn2" onclick="loadSample()">Load Sample</button>
+    </div>
+  </div>
+
+  <div id="preview"><div id="content"></div></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
